@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RafQuiz-Quiz</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="quizscript.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="h-screen bg-cover bg-center bg-[url(image/quizbackground.jpg)]"> 
+        
+        <div class=" pt-50 place-items-center">
+            <div class="card px-9 py-15 rounded-4xl bg-primary text-primary-content w-200 bg-gray-900 text-center text-gray-100">
+                <div class="quiz-container">
+                    <h2 id="question" class="text-3xl font-serif">Loading question...</h2> 
+                    <div id="answers" class="grid grid-cols-4 gap-2 py-5 text-2xl font-serif"></div> 
+                    <p id="score" class="font-serif text-xl pt-3">Score: 0</p>
+                </div>
+            </div>
+        </div>
+    
+    </div> 
+</body>
+</html>
