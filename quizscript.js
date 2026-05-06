@@ -1,3 +1,6 @@
+if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+    window.location.href = "index.html";
+  }
 let questions = []; 
 let currentIndex = 0; 
 let score = 0; 
@@ -5,7 +8,7 @@ let score = 0;
 async function fetchQuestions() { 
     try { 
     const res = await 
-fetch("https://opentdb.com/api.php?amount=5&category=9&difficulty=easy&type=multiple"); 
+fetch("https://opentdb.com/api.php?amount=10&category=17&difficulty=medium&type=multiple"); 
     const data = await res.json(); 
     questions = data.results; 
     showQuestion(); 
@@ -17,7 +20,22 @@ fetch("https://opentdb.com/api.php?amount=5&category=9&difficulty=easy&type=mult
 function showQuestion() { 
     if (currentIndex >= questions.length) { 
     document.getElementById("question").innerText = "Quiz Finished!"; 
-    document.getElementById("answers").innerHTML = ""; 
+    document.getElementById("answers").innerHTML = `
+                <button 
+                    onclick="window.location.href='quizpage.html'" 
+                    class="flex items-center justify-center 
+                            bg-blue-800 text-white text-2xl font-serif 
+                            rounded-full hover:bg-sky-800 transition outline-double border-2">
+                    Try Again
+                </button>
+                <button 
+                    onclick="window.location.href='index.html'" 
+                    class="flex items-center justify-center 
+                            bg-blue-800 text-white text-2xl font-serif 
+                            rounded-full hover:bg-sky-800 transition outline-double border-2">
+                    Home
+                </button>`; 
+    
     return; 
     } 
 
@@ -41,9 +59,17 @@ function handleAnswer(selected, correct) {
     if (selected === correct) { 
     score++; 
     } 
-    document.getElementById("score").innerText = "Score: " + score; 
+    document.getElementById("score").innerText = "Score: " + score + "/10"; 
     currentIndex++; 
     showQuestion(); 
 } 
 
 fetchQuestions(); 
+
+function openCard() {
+  document.getElementById("card").classList.remove("hidden");
+}
+
+function closeCard() {
+  document.getElementById("card").classList.add("hidden");
+}
